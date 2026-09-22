@@ -27,7 +27,7 @@ public class AboutDialogViewModel extends AbstractViewModel {
     private static final String HOMEPAGE_URL = "https://www.jabref.org";
     private static final String DONATION_URL = "https://donations.jabref.org";
     private static final String LIBRARIES_URL = "https://github.com/JabRef/jabref/blob/main/external-libraries.md";
-    private static final String GITHUB_URL = "https://github.com/Jona-Walpert/jabref_hs26";
+    private static final String GITHUB_URL = "https://github.com/JabRef/jabref";
     private static final String LICENSE_URL = "https://github.com/JabRef/jabref/blob/main/LICENSE";
     private static final String CONTRIBUTORS_URL = "https://github.com/JabRef/jabref/graphs/contributors";
     private static final String PRIVACY_POLICY_URL = "https://github.com/JabRef/jabref/blob/main/PRIVACY.md";
@@ -56,7 +56,7 @@ public class AboutDialogViewModel extends AbstractViewModel {
         } else {
             isDevelopmentVersion.set(true);
             String dev = Lists.newArrayList(version).stream().filter(string -> !string.equals(version[0])).collect(
-                                                                                                                   Collectors.joining("--"));
+                    Collectors.joining("--"));
             developmentVersion.set(dev);
         }
         maintainers.set(buildInfo.maintainers);
@@ -66,7 +66,7 @@ public class AboutDialogViewModel extends AbstractViewModel {
         String javafx_version = System.getProperty("javafx.runtime.version", BuildInfo.UNKNOWN_VERSION).toLowerCase(Locale.ROOT);
 
         versionInfo = "JabRef %s%n%s %s %s %nJava %s %nJavaFX %s".formatted(buildInfo.version, BuildInfo.OS,
-                                                                            BuildInfo.OS_VERSION, BuildInfo.OS_ARCH, BuildInfo.JAVA_VERSION, javafx_version);
+                BuildInfo.OS_VERSION, BuildInfo.OS_ARCH, BuildInfo.JAVA_VERSION, javafx_version);
     }
 
     public String getDevelopmentVersion() {
