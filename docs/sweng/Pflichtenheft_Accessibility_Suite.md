@@ -82,15 +82,15 @@ Als Ausgangslage wird die aktuelle JabRef-Version auf Basis von Java 21 verwende
 
 | ID | Anforderung |
 |---|---|
-| /F10/ | Im Entry Editor muss ein neuer Tab „Accessibility" eingebettet werden. |
+| /F10/ | Im Entry Editor von JabRef muss ein zusätzlicher Tab mit der Bezeichnung „Accessibility" neben den bestehenden Tabs integriert werden. |
 | /F20/ | Im Tab muss automatisch ein englischer Satz aus den Feldern des Eintrags angezeigt werden nach dem Muster: „This [Typ] titled [Titel] published by [Verlag] in [Jahr]. The abstract: [Abstract]". |
 | /F21/ | Fehlen einzelne Felder (z. B. kein Abstract oder kein Verlag vorhanden), muss der Satz trotzdem sinnvoll und ohne Fehler angezeigt werden. |
 | /F30/ | Im Tab muss ein Lautsprecher-/Kopfhörer-Button eingebettet werden, mit dem das Vorlesen gestartet und pausiert werden kann. |
 | /F40/ | Während des Vorlesens muss das aktuell gesprochene Wort im Textfeld farblich hervorgehoben werden. |
 | /F50/ | Im Tab müssen zwei Buttons (A+ und A−) eingebettet werden, mit denen die Schriftgrösse im Lesefenster angepasst werden kann. |
-| /F60/ | Beim Verweilen mit der Maus auf einem Button oder Icon soll der Tooltip-Text laut vorgelesen werden (Audio-Tooltip). |
+| /F60/ | Beim Verweilen mit der Maus auf einem Button oder Icon soll der Tooltip-Text laut vorgelesen werden (Audio-Tooltip). Damit gemeint ist alles innerhalb von Jabrefs Hauptfenster. |
 | /F70/ | Das System muss einen umschaltbaren High-Contrast-Modus für das UI anbieten. |
-| /F80/ | Unter Preferences muss eingestellt werden können, ob Audio-Tooltips aktiv sind und wie schnell gesprochen werden soll. |
+| /F80/ | Unter Preferences muss eingestellt werden können, ob Audio-Tooltips aktiv sind und wie schnell gesprochen werden soll. Die Lautstärke kann eingestellt werden|
 | /F90/ | Die Audiowiedergabe darf die normale Bedienung von JabRef nicht blockieren (muss im Hintergrund laufen). |
 
 ---
@@ -115,12 +115,12 @@ Als Ausgangslage wird die aktuelle JabRef-Version auf Basis von Java 21 verwende
 - **Akteure:** Otto Normal (O.N.)
 - **Vorbedingungen:** O.N. hat eine Literaturliste in JabRef geöffnet und einen Eintrag mit Abstract ausgewählt.
 - **Standardablauf:**
-  1. O.N. klickt im Entry Editor auf den Tab „Accessibility".
-  2. O.N. sieht den generierten Satz (Titel, Autoren, Abstract).
-  3. O.N. klickt auf den Lautsprecher-Button.
-  4. Das System beginnt den Text vorzulesen und hebt die Wörter synchron hervor.
-  5. O.N. klickt auf A+, weil ihm der Text zu klein ist. Die Schrift wird grösser.
-  6. Die Sprachausgabe stoppt am Ende des Textes.
+    1. O.N. klickt im Entry Editor auf den Tab „Accessibility".
+    2. O.N. sieht den generierten Satz (Titel, Autoren, Abstract).
+    3. O.N. klickt auf den Lautsprecher-Button.
+    4. Das System beginnt den Text vorzulesen und hebt die Wörter synchron hervor.
+    5. O.N. klickt auf A+, weil ihm der Text zu klein ist. Die Schrift wird grösser.
+    6. Die Sprachausgabe stoppt am Ende des Textes.
 - **Nachbedingungen Erfolg:** O.N. hat die Zusammenfassung gehört und konnte mitlesen.
 - **Nachbedingung Sonderfall 1a:** O.N. klickt während des Lesens nochmals auf den Button. Die Wiedergabe pausiert.
 - **Nachbedingung Sonderfall 1b:** Der Eintrag hat keinen Abstract. Der Satz endet nach dem Erscheinungsjahr mit dem Hinweis „No abstract available".
@@ -131,8 +131,8 @@ Als Ausgangslage wird die aktuelle JabRef-Version auf Basis von Java 21 verwende
 - **Akteure:** Ben Sehbehindert (B.S.)
 - **Vorbedingungen:** B.S. hat in den Einstellungen „Audio-Tooltips" aktiviert.
 - **Standardablauf:**
-  1. B.S. bewegt die Maus über das Icon „Neuer Eintrag" in der Toolbar.
-  2. Die Maus bleibt kurz auf dem Icon stehen.
-  3. Das System liest den Hilfetext „Neuer BibTeX-Eintrag" laut vor.
-  4. B.S. bewegt die Maus weg; das Vorlesen stoppt.
-- **Nachbedingungen Erfolg:** B.S. weiss, was das Icon macht, ohne das kleine Bild genau erkennen zu müssen.
+    1. B.S. bewegt die Maus über das Icon „Neuer Eintrag" in der Toolbar.
+    2. Die Maus bleibt kurz auf dem Icon stehen.
+    3. Das System liest den Hilfetext „Neuer BibTeX-Eintrag" laut vor.
+    4. B.S. bewegt die Maus weg; das Vorlesen stoppt.
+- **Nachbedingungen Erfolg:** B.S. weiss, was das Icon macht, ohne das kleine Bild genau erkennen zu müssen.****
