@@ -8,14 +8,17 @@ import java.util.Optional;
 
 public class AccessibilityTextFormatter {
     public String formatAccessibilitytext(BibEntry entry) {
-      Optional<String> authorField = entry.getFieldLatexFree(StandardField.ABSTRACT);
+      String accessibilityAuthorField = entry.getFieldLatexFree(StandardField.AUTHOR).toString();
+      String accessibilityTitleField = entry.getFieldLatexFree(StandardField.TITLE).toString();
+      String accessibilityYearField = entry.getFieldLatexFree(StandardField.YEAR).toString();
+      String accessibilityJournalField = entry.getFieldLatexFree(StandardField.JOURNAL).toString();
+      String accessibilityAbstractField = entry.getFieldLatexFree(StandardField.ABSTRACT).toString();
 
-      if (!authorField.isEmpty()) {
-        System.out.println(authorField.get());
-      }
+      String formattedAccessibilityText = "The title of this entry is " + accessibilityTitleField + ", written by " + accessibilityAuthorField +
+              " in " + accessibilityYearField + ". It was published in " + accessibilityJournalField + ". Here is the abstract: " + accessibilityAbstractField;
 
 
 
-      return "This returns YES";
+      return formattedAccessibilityText;
     }
 }
