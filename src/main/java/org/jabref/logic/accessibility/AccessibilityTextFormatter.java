@@ -16,6 +16,6 @@ public class AccessibilityTextFormatter {
 
 
 
-      return "";
+      return "This returns YES";
     }
 }
