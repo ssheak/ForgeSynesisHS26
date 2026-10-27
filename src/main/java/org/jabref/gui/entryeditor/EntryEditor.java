@@ -16,12 +16,7 @@ import java.util.stream.Collectors;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Side;
-import javafx.scene.control.Button;
-import javafx.scene.control.ContextMenu;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
+import javafx.scene.control.*;
 import javafx.scene.input.DataFormat;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.TransferMode;
@@ -48,6 +43,7 @@ import org.jabref.gui.undo.RedoAction;
 import org.jabref.gui.undo.UndoAction;
 import org.jabref.gui.util.TaskExecutor;
 import org.jabref.gui.util.UiTaskExecutor;
+import org.jabref.logic.accessibility.AccessibilityTextFormatter;
 import org.jabref.logic.bibtex.TypedBibEntry;
 import org.jabref.logic.help.HelpFile;
 import org.jabref.logic.importer.EntryBasedFetcher;
@@ -374,6 +370,8 @@ public class EntryEditor extends BorderPane {
 
     public void setCurrentlyEditedEntry(BibEntry currentlyEditedEntry) {
         this.currentlyEditedEntry = Objects.requireNonNull(currentlyEditedEntry);
+
+        new AccessibilityTextFormatter().formatAccessibilitytext(currentlyEditedEntry);
 
         // Subscribe to type changes for rebuilding the currently visible tab
         if (typeSubscription != null) {
