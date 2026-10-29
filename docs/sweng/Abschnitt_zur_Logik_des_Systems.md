@@ -6,7 +6,7 @@ Die folgenden Einschränkungen gelten zusätzlich zu den Diagrammen. Sie legen f
 
 - `TextFormatter.formatAccessibilityText()` bildet den Satz ausschliesslich aus dem aktuell ausgewählten `BibEntry`. Gleiche Felder ergeben immer denselben Satz.
 - Feldwerte werden vor dem Einsetzen bereinigt: LaTeX-Befehle und geschweifte Klammern werden entfernt bzw. in Unicode umgewandelt (`{\"o}` → „ö“), damit die Sprachausgabe keine Steuerzeichen vorliest.
-- Der Eintragstyp wird in lesbares Englisch übersetzt (z. B. `InProceedings` → „conference paper“, `PhdThesis` → „PhD thesis“). Unbekannte Typen werden als „entry“ bezeichnet.
+- Der Eintragstyp wird unverändert als Typname eingesetzt (z. B. „article“, „book“, „inproceedings“). Eine Übersetzung ist nicht nötig, da die Sprachausgabe diese Namen ausreichend gut ausspricht.
 - Das Jahr stammt aus dem Feld `year`; fehlt es, wird das Jahr aus `date` verwendet.
 - Jeder Satzteil ist optional. Fehlt ein Feld, entfällt der ganze zugehörige Satzteil inklusive Präposition (kein „published by in 1994“). Fehlt der Titel, lautet der Satzanfang „This [Typ] without title“. Fehlt der Abstract, endet der Text mit „No abstract available.“
 - Der Satz wird in `bindToEntry()` neu gebildet, sobald ein anderer Eintrag ausgewählt wird oder sich ein Feld des angezeigten Eintrags ändert.
@@ -39,8 +39,8 @@ Die folgenden Einschränkungen gelten zusätzlich zu den Diagrammen. Sie legen f
 
 ## 5. Einstellungen und Fehlerfälle
 
-- Wertebereich der Lautstärke: 0 bis 100 % (Standard 80 %). Ungültige gespeicherte Werte werden auf den Standard zurückgesetzt.
+- Die Lautstärke wird in den Preferences über einen Schieberegler von 0 bis 100 % eingestellt (Standard 80 %). Dadurch können keine ungültigen Werte eingegeben werden.
 - Alle Werte in `AccessibilityPreferences` bleiben über einen Neustart von JabRef erhalten.
 - `engineType` bestimmt, ob `LocalVoiceEngine` oder `CloudVoiceEngine` verwendet wird. Standard ist die lokale Engine, damit die Basisfunktionen offline funktionieren.
-- Ist `CloudVoiceEngine` gewählt, aber `apiKey` leer oder keine Verbindung vorhanden, verwendet `VoiceEngineManager` automatisch `LocalVoiceEngine`.
+- Ist `CloudVoiceEngine` gewählt, aber `apiKey` leer oder ungültig oder keine Verbindung vorhanden, zeigt JabRef eine Fehlermeldung mit der Ursache (z. B. „API-Key fehlt oder ist ungültig“ bzw. „Keine Verbindung zum Cloud-Dienst“). Es erfolgt kein automatischer Wechsel auf `LocalVoiceEngine`, damit der User erkennt, dass die Cloud-Einstellungen geprüft werden müssen; `btnPlayPause` kehrt in den Ausgangszustand zurück.
 - Ist kein Audiogerät verfügbar oder schlägt die Sprachausgabe fehl, zeigt JabRef eine Fehlermeldung. `btnPlayPause` kehrt in den Ausgangszustand zurück, und JabRef darf dabei nicht abstürzen.
