@@ -204,33 +204,132 @@ An dieser Stelle sollten die dynamische Aspekte, zum Beispiel mit Hilfe von UML 
 
 Das Sequenzdiagramm zeigt den typischen Ablauf: Der User öffnet den Accessibility-Tab, der Tab holt über `bindToEntry()` die Daten des Eintrags und zeigt den formatierten Text an. Optional passt der User in den Einstellungen die Sprachausgabe, die Stimme oder die Darstellung an, bevor der Eintrag vorgelesen wird.
 
+## 1. Main use case: Read a bibliography entry aloud
+
 ```mermaid
 sequenceDiagram
+    autonumber
     actor User
-    participant AccessibilityTab as AccessibilityTab
-    participant BibEntry as BibEntry
-    participant Preferences as AccessibilitySettings
-    participant  VoiceEngine as VoiceEngine
+    participant Tab as AccessibilityTab
+    participant Entry as BibEntry
+    participant Formatter as EntryTextFormatter
+    participant TTS as VoiceEngine (local TTS)
 
-    User->>AccessibilityTab: opens "Entry Editor's accessibility tab"
-    AccessibilityTab->>BibEntry: Uses methods "shouldShow" and "bindToEntry" within EntryEditorTab to take data from entryEditor
-    BibEntry->>AccessibilityTab:Returns formatted Entry as String
-    User->>Preferences: Clicks a button within new Accessibility settings menu
-    Preferences->>VoiceEngine: Chooses between Local engine or Cloud engine (by adding API key from user). 
+    Note over User,TTS: Precondition: a bibliography is open and an entry is selected.
+    User->>Tab: Open Accessibility tab
+    activate Tab
+    Tab->>Entry: Get entry fields (type, title, author, publisher, year, abstract)
+    activate Entry
+    Entry-->>Tab: Available field values
+    deactivate Entry
+    Tab->>Formatter: formatEntry(fields)
+    activate Formatter
+    alt Abstract is missing
+        Formatter-->>Tab: Formatted sentence + "No abstract available"
+    else Abstract is present
+        Formatter-->>Tab: Formatted English sentence (omit missing optional fields)
+    end
+    deactivate Formatter
+    Tab-->>User: Display formatted text and speaker / A+ / A- buttons
+    deactivate Tab
 
-    alt User changes voices from settings 
-        User->>Preferences: User chooses a different voice in the settings menu
-        Preferences->>VoiceEngine: Takes the right engine for the chosen voice
+    User->>Tab: Click speaker button
+    activate Tab
+    Tab->>TTS: speakAsync(formattedText, speechSettings)
+    Note over Tab,TTS: Playback runs in the background and the UI stays responsive.
+    deactivate Tab
+    loop While playback has not finished
+        TTS-->>Tab: onWordSpoken(wordPosition)
+        activate Tab
+        Tab-->>User: Highlight current word
+        deactivate Tab
+        opt User clicks A+ or A- during playback
+            User->>Tab: Increase / decrease font size
+            activate Tab
+            Tab-->>User: Redraw text at selected font size
+            deactivate Tab
+        end
+        opt User clicks speaker button to pause
+            User->>Tab: Pause playback
+            Tab->>TTS: pause()
+            TTS-->>Tab: onPaused()
+            opt User clicks speaker button to resume
+                User->>Tab: Resume playback
+                Tab->>TTS: resume()
+            end
+        end
     end
-    
-    alt User changes Accessibility Settings
-        User->>AccessibilityTab: Changes to new high contrast
-        User->>AccessibilityTab: User changes volume
-        User->>AccessibilityTab: User changes font size
-    end
-    
-    AccessibilityTab-->>User: Entry read out loud
+    TTS-->>Tab: onPlaybackFinished()
+    Tab-->>User: Stop highlighting and update speaker control
 ```
+
+## 2. Preferences and high contrast:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Prefs as AccessibilityPreferencesUI
+    participant Settings as AccessibilitySettings
+    participant Tab as AccessibilityTab
+    participant TTS as VoiceEngine
+    participant UI as JabRefUI
+
+    User->>Prefs: Open Options > Preferences > Accessibility
+    Prefs->>Settings: loadSettings()
+    Settings-->>Prefs: volume, speed, audioTooltipsEnabled, highContrast
+    Prefs-->>User: Display current settings
+
+    opt User changes volume or speech speed
+        User->>Prefs: Change volume / speed
+        Prefs->>Settings: saveAudioSettings(volume, speed)
+        Settings-->>Prefs: Saved
+        Prefs->>TTS: applyAudioSettings(volume, speed)
+    end
+    opt User enables or disables audio tooltips
+        User->>Prefs: Toggle audio tooltips
+        Prefs->>Settings: setAudioTooltipsEnabled(enabled)
+        Settings-->>Prefs: Saved
+    end
+    opt User enables or disables high contrast
+        User->>Prefs: Toggle high contrast
+        Prefs->>Settings: setHighContrast(enabled)
+        Settings-->>Prefs: Saved
+        Prefs->>UI: applyHighContrastTheme(enabled)
+        UI->>Tab: Refresh Accessibility tab appearance
+        UI-->>User: Display updated contrast
+    end
+```
+
+## 3. Audio tooltips across JabRef's main window:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI as JabRefUI (buttons and icons)
+    participant Handler as TooltipHandler
+    participant Settings as AccessibilitySettings
+    participant TTS as VoiceEngine
+
+    Note over User,TTS: Applies to buttons/icons throughout JabRef's main window.
+    User->>UI: Hover over a button or icon
+    UI->>Handler: onMouseEnter(tooltipText)
+    Handler->>Settings: areAudioTooltipsEnabled()
+    Settings-->>Handler: enabled
+    alt Audio tooltips enabled AND pointer stays long enough
+        Handler->>TTS: speakAsync(tooltipText)
+        Note over Handler,TTS: Voice runs without blocking UI operations.
+        opt User moves pointer away
+            User->>UI: Move pointer away
+            UI->>Handler: onMouseExit()
+            Handler->>TTS: stopTooltipSpeech()
+        end
+    else Tooltips disabled OR hover too short
+        Note over Handler: Do not start speech.
+    end
+```
+
 
 ### Aktivitätsdiagramm
 
