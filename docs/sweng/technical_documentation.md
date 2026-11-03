@@ -6,7 +6,7 @@ title : Technische Dokumentation
 
 | Version | Projektname         | Autor                                                                                              | Status | Datum      | Kommentar |
 | ------- |---------------------|----------------------------------------------------------------------------------------------------| ------ |------------| --------- |
-|  0.1    | Accessibility Suite | David Schirmer<br/>Juan Ceballos-Airas<br/>Ashraf Jafarli<br/>Maksymilian Hora<br/>Basile Goepfert | in Bearbeitung | 29.10.2026 | |
+|  0.1    | Accessibility Suite | David Schirmer<br/>Juan Ceballos-Arias<br/>Ashraf Jafarli<br/>Maksymilian Hora<br/>Basile Goepfert | in Bearbeitung | 29.10.2026 | |
 
 
 # 1 Einführung
