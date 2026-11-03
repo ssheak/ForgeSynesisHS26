@@ -12,23 +12,23 @@ public class AccessibilityTextFormatter {
 
     public String formatAccessibilitytext(BibEntry entry) {
         Optional<String> accessibilityAuthorField = entry.getFieldLatexFree(StandardField.AUTHOR);
-        if (!entry.getFieldLatexFree(StandardField.AUTHOR).isPresent()) {
+        if (entry.getFieldLatexFree(StandardField.AUTHOR).isEmpty()) {
             accessibilityAuthorField = DEFAULT_TEXT;
         }
         Optional<String> accessibilityTitleField = entry.getFieldLatexFree(StandardField.TITLE);
-        if (!entry.getFieldLatexFree(StandardField.TITLE).isPresent()) {
+        if (entry.getFieldLatexFree(StandardField.TITLE).isEmpty()) {
             accessibilityTitleField = DEFAULT_TEXT;
         }
         Optional<String> accessibilityYearField = entry.getFieldLatexFree(StandardField.YEAR);
-        if (!entry.getFieldLatexFree(StandardField.YEAR).isPresent()) {
+        if (entry.getFieldLatexFree(StandardField.YEAR).isEmpty()) {
             accessibilityYearField = DEFAULT_TEXT;
         }
         Optional<String> accessibilityJournalField = entry.getFieldLatexFree(StandardField.JOURNAL);
-        if (!entry.getFieldLatexFree(StandardField.JOURNAL).isPresent()) {
+        if (entry.getFieldLatexFree(StandardField.JOURNAL).isEmpty()) {
             accessibilityJournalField = DEFAULT_TEXT;
         }
         Optional<String> accessibilityAbstractField = entry.getFieldLatexFree(StandardField.ABSTRACT);
-        if (!entry.getFieldLatexFree(StandardField.ABSTRACT).isPresent()) {
+        if (entry.getFieldLatexFree(StandardField.ABSTRACT).isEmpty()) {
             accessibilityAbstractField = DEFAULT_TEXT;
         }
 
