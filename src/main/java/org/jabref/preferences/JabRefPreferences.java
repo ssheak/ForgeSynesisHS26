@@ -35,6 +35,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.SetChangeListener;
 import javafx.scene.control.TableColumn.SortType;
 
+import org.apache.commons.lang3.NotImplementedException;
 import org.jabref.gui.autocompleter.AutoCompleteFirstNameMode;
 import org.jabref.gui.autocompleter.AutoCompletePreferences;
 import org.jabref.gui.duplicationFinder.DuplicateResolverDialog;
@@ -2649,6 +2650,11 @@ public class JabRefPreferences implements PreferencesService {
         EasyBind.listen(mergeDialogPreferences.allEntriesDuplicateResolverDecisionProperty(), (obs, oldValue, newValue) -> put(DUPLICATE_RESOLVER_DECISION_RESULT_ALL_ENTRIES, newValue.name()));
 
         return mergeDialogPreferences;
+    }
+
+    @Override
+    public AccessibilityPreferences getAccessibilityPreferences() {
+        throw new NotImplementedException();
     }
 
     //*************************************************************************************************************
