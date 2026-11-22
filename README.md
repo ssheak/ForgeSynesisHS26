@@ -1,28 +1,3 @@
-# JabTTS (G_09)
-
-This repository is a fork of [JabRef](https://github.com/PatrickSchniderUnibas/jabref_hs26), developed as a **Software Engineering group project**. Our goal is to make browsing academic references more accessible by adding text-to-speech (TTS) playback directly to JabRef's bibliography entries.
-
-**Project status:** Under development  
-**Development branch:** [`Piper`](https://github.com/FGotschi/jabref_G_09/tree/Piper)
-
-## Project goal
-
-We are extending JabRef with a simple way to listen to the information stored in a bibliographic entry, without having to read it on screen.
-
-The intended functionality is:
-
-- **TTS button for each entry:** Add a dedicated button to individual bibliography entries.
-- **Title and abstract playback:** When the button is pressed, read the entry's title aloud, followed by its abstract, or generate its TTS audio if it doesn't already exist.
-- **Integration into JabRef:** Make the feature accessible from the existing bibliography interface while preserving JabRef's reference-management functionality.
-
-### Intended usage
-
-1. Open a bibliography in JabRef.
-2. Find the reference you want to listen to.
-3. Press its **TTS** button to listen to the title and abstract being read aloud or generate its TTS audio if it doesn't already exist.
-
----
-
 # JabRef Bibliography Management
 
 JabRef is an open-source, cross-platform citation and reference management tool.
