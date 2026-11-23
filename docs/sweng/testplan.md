@@ -179,20 +179,15 @@ Die Modultests werden automatisiert mit JUnit 5 und Mockito ausgeführt (siehe A
 | | `convertsLatexCommandsToUnicode` |
 | | `removesCurlyBraces` |
 | | `sameFieldsProduceSameSentence` |
-| `VoiceEngineManagerTest` | `speakChangesStateFromIdleToLoading` |
-| | `firstSpokenWordChangesStateToPlaying` |
-| | `pauseChangesStateToPaused` |
-| | `resumeRestartsAtLastHighlightedWord` |
-| | `finishedPlaybackReturnsToIdle` |
-| | `stopFromPausedReturnsToIdle` |
-| | `speakStopsRunningPlaybackFirst` |
-| | `engineErrorReturnsToIdleAndReportsError` |
-| | `usesLocalEngineByDefault` |
+| `VoiceEngineManagerTest` | `usesLocalEngineByDefault` |
 | | `usesEngineConfiguredInPreferences` |
+| | `speakDelegatesTextToActiveEngine` |
+| | `pauseDelegatesToActiveEngine` |
+| | `speakConsecutiveCallsInterruptsPrevious` |
 | | `tooltipSpokenWhenIdle` |
 | | `tooltipIgnoredWhilePlaying` |
-| | `tooltipIgnoredWhilePaused` |
-| | `volumeChangeAppliesToNextPlayback` |
+| | `tooltipIgnoredWhenDisabledInPreferences` |
+| | `doesNotCrashOnNullOrEmptyText` |
 | `CloudVoiceEngineTest` | `sendsExactTextToApi` |
 | | `reportsErrorWhenApiKeyMissing` |
 | | `reportsErrorWhenApiKeyInvalid` |
