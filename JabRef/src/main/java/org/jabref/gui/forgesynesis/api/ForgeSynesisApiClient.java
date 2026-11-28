@@ -15,7 +15,17 @@ public class ForgeSynesisApiClient {
 
     public ForgeSynesisApiClient(){
 
-        this.client = new Client();
+        String apiKey = System.getenv("GOOGLE_API_KEY");
+
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                    "Missing GOOGLE_API_KEY environment variable"
+            );
+        }
+
+        this.client = Client.builder()
+                .apiKey(apiKey)
+                .build();
 
     }
 
@@ -47,19 +57,28 @@ public class ForgeSynesisApiClient {
      */
     public String generateText(String prompt) {
 
-        CreateModelInteraction params =
-                CreateModelInteraction.builder()
-                        .model(Model.of(MODEL))
-                        //Test prompt. Replace with the parameter later.
-                        .input(InteractionsInput.of("Explain how AI works in a few words"))
-                        .build();
+        System.out.println("1. Starting Gemini request: " + java.time.Instant.now());
 
-        Interaction interaction =
-                client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+        GenerateContentResponse response =
+                client.models.generateContent(
+                        MODEL,
+                        prompt,
+                        null
+                );
 
-        System.out.println(interaction.outputText().orElse(""));
+        System.out.println("2. Gemini responded: " + java.time.Instant.now());
 
-        return null;
+        String result = response.text();
+
+        if (result == null || result.isBlank()) {
+            throw new IllegalStateException(
+                    "Gemini returned an empty response"
+            );
+        }
+
+        System.out.println("3. Response successfully extracted");
+
+        return result;
     }
 
 }

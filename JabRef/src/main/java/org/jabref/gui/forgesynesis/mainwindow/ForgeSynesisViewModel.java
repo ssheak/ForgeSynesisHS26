@@ -90,7 +90,6 @@ public class ForgeSynesisViewModel {
                 getSourceDocuments()
         );
 
-        System.out.println("Wazzuuuuup");
         forgeSynesisService.generateFlashcards(request);
 
     }
