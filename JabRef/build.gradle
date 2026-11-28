@@ -143,6 +143,7 @@ jacoco {
 }
 
 dependencies {
+
     // Include all jar-files in the 'lib' folder as dependencies
     implementation fileTree(dir: 'lib', includes: ['*.jar'])
 
@@ -249,6 +250,13 @@ dependencies {
     implementation 'org.tinylog:tinylog-api:2.7.0'
     implementation 'org.tinylog:slf4j-tinylog:2.7.0'
     implementation 'org.tinylog:tinylog-impl:2.7.0'
+
+    // gemini api dependency
+    implementation('com.google.genai:google-genai:2.6.0') {
+        exclude group: 'com.google.code.findbugs', module: 'jsr305'
+    }
+
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.10'
 
     // route all requests to java.util.logging to SLF4J (which in turn routes to tinylog)
     implementation 'org.slf4j:jul-to-slf4j:2.0.13'
