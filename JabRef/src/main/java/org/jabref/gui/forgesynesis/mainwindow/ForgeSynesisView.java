@@ -16,6 +16,8 @@ import org.jabref.gui.forgesynesis.api.ForgeSynesisService;
 import org.jabref.model.database.event.EntriesAddedEvent;
 import org.jabref.model.database.event.EntriesRemovedEvent;
 import org.jabref.model.entry.event.EntryChangedEvent;
+import javafx.concurrent.Task;
+import org.jabref.gui.forgesynesis.FlashcardCollection;
 
 import java.util.List;
 
@@ -182,8 +184,68 @@ public class ForgeSynesisView extends AnchorPane {
      * Initiates the flashcard generation process using the configured settings.
      */
     @FXML
-    private void forgeLearningCards(){
-        viewModel.forgeFlashcards();
+    private void forgeLearningCards() {
+
+        List<SourceDocument> selectedDocuments =
+                previewBox.getChildren().stream()
+                        .filter(node -> node instanceof CheckBox)
+                        .map(node -> (CheckBox) node)
+                        .filter(CheckBox::isSelected)
+                        .map(checkBox ->
+                                (SourceDocument) checkBox.getUserData())
+                        .toList();
+
+        if (selectedDocuments.isEmpty()) {
+            new Alert(
+                    Alert.AlertType.WARNING,
+                    "Please select at least one PDF."
+            ).showAndWait();
+            return;
+        }
+
+        forgeButton.setDisable(true);
+        languageSwitch.setDisable(true);
+        difficultySwitch.setDisable(true);
+        quantitySwitch.setDisable(true);
+        promptArea.setDisable(true);
+
+        String originalText = forgeButton.getText();
+        forgeButton.setText("Generating...");
+
+        Task<FlashcardCollection> task = new Task<>() {
+            @Override
+            protected FlashcardCollection call() {
+                return viewModel.forgeFlashcards(selectedDocuments);
+            }
+        };
+
+        Runnable resetControls = () -> {
+            forgeButton.setDisable(false);
+            languageSwitch.setDisable(false);
+            difficultySwitch.setDisable(false);
+            quantitySwitch.setDisable(false);
+            promptArea.setDisable(false);
+            forgeButton.setText(originalText);
+        };
+
+        task.setOnSucceeded(event -> {
+            resetControls.run();
+            mainContainer.addGeneratedDeck(task.getValue());
+        });
+
+        task.setOnFailed(event -> {
+            resetControls.run();
+
+            new Alert(
+                    Alert.AlertType.ERROR,
+                    "Flashcard generation failed: "
+                            + task.getException().getMessage()
+            ).showAndWait();
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
     }
 
     /**

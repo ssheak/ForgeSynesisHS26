@@ -125,6 +125,7 @@ public class ForgeSynesisApiClient {
                         content,
                         config
                 );
+        System.out.println("Gemini response received!");
 
         return extractResponse(response);
     }

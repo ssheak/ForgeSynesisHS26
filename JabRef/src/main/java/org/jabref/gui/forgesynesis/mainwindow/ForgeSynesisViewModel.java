@@ -14,6 +14,8 @@ import org.jabref.gui.forgesynesis.generation.GenerationRequest;
 import org.jabref.gui.forgesynesis.generation.GenerationSettings;
 import org.jabref.model.entry.BibEntry;
 import org.jabref.model.entry.LinkedFile;
+import java.time.Instant;
+import org.jabref.gui.forgesynesis.FlashcardCollection;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -76,7 +78,8 @@ public class ForgeSynesisViewModel {
      * Handles the flashcard generation logic using the selected
      * language, difficulty, quantity and prompt settings.
      */
-    public void forgeFlashcards(){
+    public FlashcardCollection forgeFlashcards(
+            List<SourceDocument> documents) {
 
         GenerationSettings settings = new GenerationSettings(
                 language.get(),
@@ -87,11 +90,26 @@ public class ForgeSynesisViewModel {
 
         GenerationRequest request = new GenerationRequest(
                 settings,
-                getSourceDocuments()
+                documents
         );
 
-        forgeSynesisService.generateFlashcards(request);
+        var flashcards =
+                forgeSynesisService.generateFlashcards(request);
 
+        List<String> sources = documents.stream()
+                .map(SourceDocument::getFileName)
+                .toList();
+
+        String topic = String.join(", ", sources);
+
+        return new FlashcardCollection(
+                Instant.now().toString(),
+                topic,
+                language.get(),
+                difficulty.get(),
+                sources,
+                flashcards
+        );
     }
 
     /**

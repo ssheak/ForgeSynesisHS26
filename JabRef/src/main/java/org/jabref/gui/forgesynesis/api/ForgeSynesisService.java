@@ -40,6 +40,7 @@ public class ForgeSynesisService {
                 new GenerationResponse(jsonResponse);
 
         List<Flashcard> flashcards = processResponse(response);
+        System.out.println("Parsed flashcards: " + flashcards.size());
 
         int expectedQuantity =
                 request.getGenerationSettings().getQuantity();
