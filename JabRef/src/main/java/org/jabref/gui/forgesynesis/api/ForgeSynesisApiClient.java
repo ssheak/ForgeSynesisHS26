@@ -59,6 +59,7 @@ public class ForgeSynesisApiClient {
 
         System.out.println("1. Starting Gemini request: " + java.time.Instant.now());
 
+        //with modeld.generateContent() the api works, but takes more than 5 minutes at best to respond.
         GenerateContentResponse response =
                 client.models.generateContent(
                         MODEL,
