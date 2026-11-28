@@ -1,7 +1,5 @@
 package org.jabref.gui.forgesynesis.generation;
 
-import javafx.beans.property.StringProperty;
-
 public class GenerationSettings {
 
     private final String language;

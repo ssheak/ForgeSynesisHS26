@@ -72,9 +72,26 @@ public class ForgeSynesisViewModel {
         //System.out.println("Linked files found: " + linkedFiles.size());
     }
 
-    public void forge(){
+    /**
+     * Handles the flashcard generation logic using the selected
+     * language, difficulty, quantity and prompt settings.
+     */
+    public void forgeFlashcards(){
 
-        forgeSynesisService.createGenerationRequest(language.get(), difficulty.get(), quantity.get(), prompt.get(), getSourceDocuments());
+        GenerationSettings settings = new GenerationSettings(
+                language.get(),
+                difficulty.get(),
+                quantity.get(),
+                prompt.get()
+        );
+
+        GenerationRequest request = new GenerationRequest(
+                settings,
+                getSourceDocuments()
+        );
+
+        System.out.println("Wazzuuuuup");
+        forgeSynesisService.generateFlashcards(request);
 
     }
 
@@ -109,14 +126,6 @@ public class ForgeSynesisViewModel {
         }else {
             quantity.set(20);
         }
-    }
-
-    /**
-     * Handles the flashcard generation logic using the selected
-     * language, difficulty, quantity and prompt settings.
-     */
-    public void generateFlashcards(){
-        //Flashcard generation logic
     }
 
     /**

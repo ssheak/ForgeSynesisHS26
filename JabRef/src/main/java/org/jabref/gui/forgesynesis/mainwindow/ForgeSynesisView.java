@@ -24,19 +24,20 @@ public class ForgeSynesisView extends AnchorPane {
     @FXML
     private Button forgeButton;
     @FXML
-    private ToggleButton difficultySwitch;
-    @FXML
-    private ToggleButton quantitySwitch;
-    @FXML
-    private ToggleButton languageSwitch;
-    @FXML
     private Button deckButton;
     @FXML
     private TextArea promptArea;
     @FXML
     private ScrollPane previewPane;
+
     @FXML
     private VBox previewBox;
+    @FXML
+    private ToggleButton difficultySwitch;
+    @FXML
+    private ToggleButton quantitySwitch;
+    @FXML
+    private ToggleButton languageSwitch;
 
     private final ForgeSynesisViewModel viewModel;
     private final ForgeSynesisMainContainer mainContainer;
@@ -61,7 +62,7 @@ public class ForgeSynesisView extends AnchorPane {
         languageSwitch.textProperty().bind(viewModel.getLanguageProperty());
         difficultySwitch.textProperty().bind(viewModel.getDifficultyProperty());
         quantitySwitch.textProperty().bind(viewModel.getQuantityProperty().asString());
-        promptArea.textProperty().bind(viewModel.getPromptProperty());
+        promptArea.textProperty().bindBidirectional(viewModel.getPromptProperty());
     }
 
     /**
@@ -70,16 +71,16 @@ public class ForgeSynesisView extends AnchorPane {
      */
     public void refreshLinkedFiles() {
 
-        System.out.println("Refreshing linked files...");
+        //System.out.println("Refreshing linked files...");
 
         var selectedEntries = stateManager.getSelectedEntries();
 
-        System.out.println("StateManager: " + stateManager);
-        System.out.println("Selected entries: " + selectedEntries.size());
+        //System.out.println("StateManager: " + stateManager);
+        //System.out.println("Selected entries: " + selectedEntries.size());
 
         selectedEntries.forEach(entry -> {
-            System.out.println("Entry: " + entry.getCitationKey());
-            System.out.println("Files: " + entry.getFiles().size());
+            //System.out.println("Entry: " + entry.getCitationKey());
+            //System.out.println("Files: " + entry.getFiles().size());
         });
 
         loadLinkedFiles();
@@ -135,13 +136,13 @@ public class ForgeSynesisView extends AnchorPane {
      * passes the resulting source documents to the preview component.
      */
     public void loadLinkedFiles() {
-        System.out.println("loadLinkedFiles() called");
+        //System.out.println("loadLinkedFiles() called");
 
         viewModel.updateLinkedFiles();
 
         List<SourceDocument> documents = viewModel.getSourceDocuments();
 
-        System.out.println("Documents found: " + documents.size());
+        //System.out.println("Documents found: " + documents.size());
 
         displayPdfFiles(documents);
     }
@@ -152,12 +153,12 @@ public class ForgeSynesisView extends AnchorPane {
      * @param files the source documents to display
      */
     public void displayPdfFiles(List<SourceDocument> files) {
-        System.out.println("displayPdfFiles() called");
+        //System.out.println("displayPdfFiles() called");
 
         previewBox.getChildren().clear();
 
         for (SourceDocument file : files) {
-            System.out.println("Adding checkbox for: " + file.getFileName());
+            //System.out.println("Adding checkbox for: " + file.getFileName());
 
             CheckBox checkBox = new CheckBox(file.getFileName());
             checkBox.setUserData(file);
@@ -165,7 +166,7 @@ public class ForgeSynesisView extends AnchorPane {
             previewBox.getChildren().add(checkBox);
         }
 
-        System.out.println("Preview children: " + previewBox.getChildren().size());
+        //System.out.println("Preview children: " + previewBox.getChildren().size());
     }
 
     /**
@@ -173,7 +174,7 @@ public class ForgeSynesisView extends AnchorPane {
      */
     @FXML
     public void openDeckPreview(){
-        System.out.println("Open Deckpreview");
+        //System.out.println("Open Deckpreview");
         mainContainer.showDeck();
     }
 
@@ -182,8 +183,7 @@ public class ForgeSynesisView extends AnchorPane {
      */
     @FXML
     private void forgeLearningCards(){
-        System.out.println("Prepare generation request");
-        viewModel.forge();
+        viewModel.forgeFlashcards();
     }
 
     /**

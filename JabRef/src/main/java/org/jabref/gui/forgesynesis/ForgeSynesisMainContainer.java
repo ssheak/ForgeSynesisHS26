@@ -11,15 +11,12 @@ import org.jabref.gui.forgesynesis.mainwindow.ForgeSynesisView;
 
 public class ForgeSynesisMainContainer extends StackPane {
     private final ForgeSynesisView forgeSynesisView;
-
-    private final ForgeSynesisService forgeSynesisService;
     private final DeckBrowserView deckBrowserView;
 
     public ForgeSynesisMainContainer(LibraryTabContainer libraryTabContainer,
                                      StateManager stateManager,
                                      DialogService dialogService) {
-        forgeSynesisService = new ForgeSynesisService();
-        forgeSynesisView = new ForgeSynesisView(libraryTabContainer, stateManager, forgeSynesisService, this);
+        forgeSynesisView = new ForgeSynesisView(libraryTabContainer, stateManager, new ForgeSynesisService(), this);
         deckBrowserView = new DeckBrowserView(this, dialogService);
 
         getChildren().addAll(forgeSynesisView, deckBrowserView);
