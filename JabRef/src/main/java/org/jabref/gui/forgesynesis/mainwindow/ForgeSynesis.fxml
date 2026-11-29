@@ -7,8 +7,9 @@
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ToggleGroup?>
 
-<fx:root prefHeight="384.0" prefWidth="494.0" type="AnchorPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.jabref.gui.forgesynesis.mainwindow.ForgeSynesisView">
+<fx:root prefHeight="384.0" prefWidth="494.0" type="AnchorPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.jabref.gui.forgesynesis.mainwindow.ForgeSynesisView" stylesheets="ForgeSynesis.css">
    <children>
       <Group layoutX="277.0" layoutY="179.0" />
       <TextArea fx:id="promptArea" prefHeight="102.0" prefWidth="437.0" promptText="Enter an additional topic or instructions..." AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="27" AnchorPane.topAnchor="50" />
@@ -19,9 +20,10 @@
          </content>
 
       </ScrollPane>
-      <Button fx:id="forgeButton" layoutX="396.0" layoutY="320.0" mnemonicParsing="false" onAction="#forgeLearningCards" prefHeight="25.0" prefWidth="83.0" text="Forge" AnchorPane.rightAnchor="15.0" />
+      <Button fx:id="forgeButton" layoutX="396.0" layoutY="320.0" mnemonicParsing="false" onAction="#forgeLearningCards" prefHeight="25.0" prefWidth="83.0" text="Forge" AnchorPane.rightAnchor="15.0" styleClass="button"/>
       <Button fx:id="deckButton" layoutX="289.0" layoutY="320.0" mnemonicParsing="false" onAction="#openDeckPreview" prefHeight="25.0" prefWidth="83.0" text="Deck" AnchorPane.rightAnchor="122.0" />
-      <ToggleButton fx:id="languageSwitch" layoutX="289.0" layoutY="188.0" mnemonicParsing="false" onAction="#changeLanguage" prefHeight="25.0" prefWidth="190.0" text="Deutsch" AnchorPane.rightAnchor="15.0" />
+
+      <ToggleButton fx:id="languageSwitch" layoutX="289.0" layoutY="188.0" mnemonicParsing="false" onAction="#changeLanguage" prefHeight="25.0" prefWidth="190.0" text="Deutsch" AnchorPane.rightAnchor="15.0" toggleGroup="$languageGroup"/>
       <ToggleButton fx:id="quantitySwitch" layoutX="289.0" layoutY="227.0" mnemonicParsing="false" onAction="#changeQuantity" prefHeight="25.0" prefWidth="190.0" text="10" AnchorPane.rightAnchor="15.0" />
       <ToggleButton fx:id="difficultySwitch" layoutX="289.0" layoutY="266.0" mnemonicParsing="false" onAction="#changeDifficulty" prefHeight="25.0" prefWidth="190.0" text="Easy" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="266.0" />
    </children>
