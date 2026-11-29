@@ -1,65 +1,154 @@
 package org.jabref.gui.forgesynesis.api;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 import com.google.genai.Client;
-import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-import com.google.genai.gaos.models.interactions.Interaction;
-import com.google.genai.gaos.models.interactions.InteractionsInput;
-import com.google.genai.gaos.models.interactions.Model;
-import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import com.google.genai.types.Content;
+import com.google.genai.types.GenerateContentConfig;
 import com.google.genai.types.GenerateContentResponse;
+import com.google.genai.types.Part;
+import com.google.genai.types.Schema;
+
+import org.jabref.gui.forgesynesis.SourceDocument;
 
 public class ForgeSynesisApiClient {
 
-    private static final String MODEL = "gemini-3.8-flash";
+    private static final String MODEL = "gemini-3.5-flash-lite";
+
     private final Client client;
 
-    public ForgeSynesisApiClient(){
+    public ForgeSynesisApiClient() {
+        String apiKey = System.getenv("GOOGLE_API_KEY");
 
-        this.client = new Client();
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                    "Missing GOOGLE_API_KEY environment variable"
+            );
+        }
 
+        this.client = Client.builder()
+                .apiKey(apiKey)
+                .build();
     }
 
-    /**
-     * Sends a prompt to the Gemini API and retrieves the generated response.
-     * Logs the request and the received response for debugging purposes.
-     *
-     * @param prompt the text prompt to send to Gemini
-     * @return the generated text response
-     */
-    public String sendRequest(String prompt){
-
-        System.out.println("Sending request to Gemini...");
-
-        String response = generateText(prompt);
-
-        System.out.println("Gemini response:");
-        System.out.println(response);
-
-        return response;
+    public String sendRequest(String prompt) {
+        return generateText(prompt);
     }
 
-    /**
-     * Generates text using the configured Gemini model.
-     * Creates an interaction with the Gemini API and extracts the generated text.
-     *
-     * @param prompt the text prompt to provide to Gemini
-     * @return the generated text response
-     */
     public String generateText(String prompt) {
+        validatePrompt(prompt);
 
-        CreateModelInteraction params =
-                CreateModelInteraction.builder()
-                        .model(Model.of(MODEL))
-                        //Test prompt. Replace with the parameter later.
-                        .input(InteractionsInput.of("Explain how AI works in a few words"))
+        GenerateContentResponse response =
+                client.models.generateContent(
+                        MODEL,
+                        prompt,
+                        null
+                );
+
+        return extractResponse(response);
+    }
+
+    public String generateFlashcards(
+            String prompt,
+            List<SourceDocument> documents) {
+
+        validatePrompt(prompt);
+
+        if (documents == null || documents.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "No source documents selected"
+            );
+        }
+
+        List<Part> parts = new ArrayList<>();
+
+        parts.add(Part.fromText(prompt));
+
+        for (SourceDocument document : documents) {
+            try {
+                byte[] pdfData = Files.readAllBytes(
+                        document.getFilePath()
+                );
+
+                parts.add(Part.fromBytes(
+                        pdfData,
+                        "application/pdf"
+                ));
+
+            } catch (IOException e) {
+                throw new IllegalStateException(
+                        "Could not read PDF: "
+                                + document.getFileName(),
+                        e
+                );
+            }
+        }
+
+        Schema flashcardSchema = Schema.builder()
+                .type("OBJECT")
+                .properties(Map.of(
+                        "question", Schema.builder()
+                                .type("STRING")
+                                .build(),
+                        "answer", Schema.builder()
+                                .type("STRING")
+                                .build()
+                ))
+                .required(List.of("question", "answer"))
+                .build();
+
+        Schema responseSchema = Schema.builder()
+                .type("ARRAY")
+                .items(flashcardSchema)
+                .build();
+
+        GenerateContentConfig config =
+                GenerateContentConfig.builder()
+                        .responseMimeType("application/json")
+                        .responseSchema(responseSchema)
                         .build();
 
-        Interaction interaction =
-                client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+        Content content = Content.builder()
+                .role("user")
+                .parts(parts)
+                .build();
 
-        System.out.println(interaction.outputText().orElse(""));
+        System.out.println("Sending PDF request to Gemini...");
 
-        return null;
+        GenerateContentResponse response =
+                client.models.generateContent(
+                        MODEL,
+                        content,
+                        config
+                );
+        System.out.println("Gemini response received!");
+
+        return extractResponse(response);
     }
 
+    private void validatePrompt(String prompt) {
+        if (prompt == null || prompt.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Prompt must not be empty"
+            );
+        }
+    }
+
+    private String extractResponse(
+            GenerateContentResponse response) {
+
+        String result = response.text();
+
+        if (result == null || result.isBlank()) {
+            throw new IllegalStateException(
+                    "Gemini returned an empty response"
+            );
+        }
+
+        return result;
+    }
 }

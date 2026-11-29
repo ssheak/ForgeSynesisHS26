@@ -104,7 +104,7 @@ public class DeckBrowserView extends AnchorPane {
         }
     }
 
-    private void loadDeck(Path file) {
+    public void loadDeck(Path file) {
         try {
             boolean added = viewModel.loadDeck(file);
             if (added) {
