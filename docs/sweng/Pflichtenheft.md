@@ -18,10 +18,10 @@ in interaktive Lernkarten umzuwandeln und dadurch einen zusammenhängenden
 Workflow vom Lernmaterial bis zum Lernen bereitzustellen.
 
 Funktionen: 
-- [ ] Separates Window für Karteikartengenerierung
+- [ ] Integriertes Panel für Karteikartengenerierung
 - [ ] User kann Sprache, Anzahl Karten sowie Thema angeben
 - [ ] Karten können nach generierung einzeln bearbeitet werden
-- [ ] Karten können umgedreht werden, um Lösungen zu offenbaren 
+- [ ] Lösungen können offenbart werden 
 - [ ] Anzahl richtiger und falschen Antworten werden angezeigt
 - [ ] Lernfortschritt anzeigen
 
