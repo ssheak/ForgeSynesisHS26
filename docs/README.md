@@ -1,30 +1,61 @@
-# ForgeSynesisHS26
+# ForgeSynesis
 
-## Members
+### Software Engineering (HS26)
+### Mitglieder
 
 - Jasra Mohamed Yoosuf
 - Erind Shima
 - Shahriar Sheak
 - Bavan Sivaloganathan 
 
-## Project Description 
-Forge Synesis is a JabRef extension designed to bridge the gap between academic research and active learning. It allows users to transform the content of their research papers and bibliographic entries into structured flashcards, helping them review and retain important information directly within their existing research workflow.
+## Projekt Beschreibung 
+Forge Synesis ist eine Erweiterung für JabRef, die wissenschaftliche Literatur mit aktivem Lernen verbindet. Sie ermöglicht es, Inhalte aus wissenschaftlichen Publikationen und bibliografischen Einträgen in strukturierte Lernkarten umzuwandeln. Dadurch können wichtige Informationen direkt innerhalb des bestehenden Literaturverwaltungs-Workflows wiederholt und gefestigt werden.
 
-The extension uses the Gemini API content processing to identify relevant concepts, definitions, facts, and key ideas from selected academic documents. These can then be transformed into concise question-and-answer flashcards, reducing the manual effort required to create study material from research papers.
+Die Erweiterung nutzt die Gemini API, um ausgewählte wissenschaftliche Dokumente zu analysieren und relevante Konzepte, Definitionen, Fakten sowie zentrale Erkenntnisse zu identifizieren. Auf dieser Grundlage werden automatisch prägnante Frage-Antwort-Lernkarten erstellt. Dies reduziert den manuellen Aufwand bei der Erstellung von Lernmaterialien und erleichtert die Aufbereitung wissenschaftlicher Inhalte.
 
-The goal of Forge Synesis is to make knowledge extraction from academic literature faster, more accessible, and more useful for learning. By integrating the flashcard generation process into JabRef, users can move from finding and organizing literature to understanding and reviewing its content without having to switch between multiple applications.
+Das Ziel von Forge Synesis ist es, die Wissensextraktion aus wissenschaftlicher Literatur effizienter und zugänglicher zu gestalten. Durch die Integration in JabRef können Nutzer nahtlos vom Suchen und Organisieren wissenschaftlicher Literatur zum Verstehen und Wiederholen ihrer Inhalte übergehen, ohne zwischen verschiedenen Anwendungen wechseln zu müssen.
 
-Key Features:
-- Generate flashcards from selected academic documents.
+Hauptfunktionen
+- Automatische Lernkartenerstellung: Generierung von Lernkarten aus ausgewählten wissenschaftlichen Dokumenten.
 
-- Use AI to identify important concepts and information.
+- KI-gestützte Inhaltsanalyse: Identifikation wichtiger Konzepte, Definitionen, Fakten und Informationen mithilfe der Gemini API.
 
-- Create concise question-and-answer cards automatically.
+- Frage-Antwort-Format: Automatische Umwandlung relevanter Inhalte in prägnante Frage-Antwort-Lernkarten.
 
-- Integrate flashcard generation directly into the JabRef workflow.
+- Integration in JabRef: Direkte Einbindung der Lernkartenerstellung in den bestehenden JabRef-Workflow.
 
-- Reduce the time and effort required to create study material manually.
+- Zeitersparnis: Reduzierung des manuellen Aufwands bei der Erstellung von Lernmaterialien.
 
-- Support active recall and repeated review of information extracted from research literature.
+- Aktives Lernen: Unterstützung des aktiven Abrufs von Wissen (Active Recall) und der wiederholten Überprüfung erlernter Inhalte.
 
-Forge Synesis is intended to complement, rather than replace, the user's own learning process: AI assists with creating the material, while the user remains responsible for reviewing, understanding, and validating the generated content.
+Forge Synesis soll den eigenen Lernprozess ergänzen und nicht ersetzen. Die KI unterstützt bei der Erstellung der Lernmaterialien, während die Nutzer weiterhin selbst für das Wiederholen, Verstehen und Überprüfen der generierten Inhalte verantwortlich sind.
+
+
+
+# Forge Synesis öffnen
+
+Forge Synesis kann derzeit direkt über eine Tastenkombination innerhalb von JabRef geöffnet werden.
+
+
+#### Alt + 2
+
+So öffnet man die Erweiterung:
+
+1. Starte JabRef.
+
+2. Drücke die Tastenkombination Alt + 2.
+
+3. Das Forge-Synesis-Seitenpanel wird geöffnet.
+
+Hinweis: Aktuell ist die Tastenkombination die einzige Möglichkeit, Forge Synesis zu öffnen. Eine Schaltfläche in der Werkzeugleiste oder eine entsprechende Menüoption ist derzeit noch nicht verfügbar.
+# Gradle-Projekt neu erstellen (Rebuild)
+
+Falls nach bestimmten Änderungen oder Aktionen Abhängigkeiten fehlen oder Probleme beim Build auftreten, kann es hilfreich sein, das Gradle-Projekt neu zu erstellen.
+
+Führe dazu die folgenden Befehle im integrierten Terminal aus:
+
+* cd JabRef
+
+* ./gradlew --stop
+* ./gradlew clean
+* ./gradlew build
