@@ -24,6 +24,18 @@ import java.util.List;
 public class ForgeSynesisView extends AnchorPane {
 
     @FXML
+    private VBox settingsBox;
+
+    @FXML
+    private ToggleGroup languageGroup;
+
+    @FXML
+    private ToggleGroup quantityGroup;
+
+    @FXML
+    private ToggleGroup difficultyGroup;
+
+    @FXML
     private Button forgeButton;
     @FXML
     private Button deckButton;
@@ -34,17 +46,12 @@ public class ForgeSynesisView extends AnchorPane {
 
     @FXML
     private VBox previewBox;
-    @FXML
-    private ToggleButton difficultySwitch;
-    @FXML
-    private ToggleButton quantitySwitch;
-    @FXML
-    private ToggleButton languageSwitch;
 
     private final ForgeSynesisViewModel viewModel;
     private final ForgeSynesisMainContainer mainContainer;
     private final StateManager stateManager;
     private final LibraryTabContainer tabContainer;
+
 
 
     public ForgeSynesisView(LibraryTabContainer tabContainer, StateManager stateManager, ForgeSynesisService forgeSynesisService, ForgeSynesisMainContainer mainContainer) {
@@ -60,11 +67,69 @@ public class ForgeSynesisView extends AnchorPane {
     }
 
     @FXML
-    public void initialize(){
-        languageSwitch.textProperty().bind(viewModel.getLanguageProperty());
-        difficultySwitch.textProperty().bind(viewModel.getDifficultyProperty());
-        quantitySwitch.textProperty().bind(viewModel.getQuantityProperty().asString());
-        promptArea.textProperty().bindBidirectional(viewModel.getPromptProperty());
+    public void initialize() {
+        promptArea.textProperty()
+                .bindBidirectional(viewModel.getPromptProperty());
+
+        enforceSelection(languageGroup);
+        enforceSelection(quantityGroup);
+        enforceSelection(difficultyGroup);
+
+        languageGroup.selectedToggleProperty().addListener(
+                (observable, oldToggle, newToggle) -> {
+                    if (newToggle instanceof ToggleButton button) {
+                        viewModel.getLanguageProperty()
+                                .set(button.getText());
+                    }
+                }
+        );
+
+        quantityGroup.selectedToggleProperty().addListener(
+                (observable, oldToggle, newToggle) -> {
+                    if (newToggle instanceof ToggleButton button) {
+                        viewModel.getQuantityProperty()
+                                .set(Integer.parseInt(button.getText()));
+                    }
+                }
+        );
+
+        difficultyGroup.selectedToggleProperty().addListener(
+                (observable, oldToggle, newToggle) -> {
+                    if (newToggle instanceof ToggleButton button) {
+                        viewModel.getDifficultyProperty()
+                                .set(button.getText());
+                    }
+                }
+        );
+
+        initializeSettings();
+    }
+
+    private void initializeSettings() {
+        viewModel.getLanguageProperty().set(
+                ((ToggleButton) languageGroup.getSelectedToggle()).getText()
+        );
+
+        viewModel.getQuantityProperty().set(
+                Integer.parseInt(
+                        ((ToggleButton) quantityGroup.getSelectedToggle()).getText()
+                )
+        );
+
+        viewModel.getDifficultyProperty().set(
+                ((ToggleButton) difficultyGroup.getSelectedToggle()).getText()
+        );
+    }
+
+
+    private void enforceSelection(ToggleGroup group) {
+        group.selectedToggleProperty().addListener(
+                (observable, oldToggle, newToggle) -> {
+                    if (newToggle == null && oldToggle != null) {
+                        group.selectToggle(oldToggle);
+                    }
+                }
+        );
     }
 
     /**
@@ -204,9 +269,6 @@ public class ForgeSynesisView extends AnchorPane {
         }
 
         forgeButton.setDisable(true);
-        languageSwitch.setDisable(true);
-        difficultySwitch.setDisable(true);
-        quantitySwitch.setDisable(true);
         promptArea.setDisable(true);
 
         String originalText = forgeButton.getText();
@@ -221,9 +283,6 @@ public class ForgeSynesisView extends AnchorPane {
 
         Runnable resetControls = () -> {
             forgeButton.setDisable(false);
-            languageSwitch.setDisable(false);
-            difficultySwitch.setDisable(false);
-            quantitySwitch.setDisable(false);
             promptArea.setDisable(false);
             forgeButton.setText(originalText);
         };
