@@ -1,6 +1,6 @@
 # ForgeSynesisHS26
 
-## Members
+## Mitglieder
 
 - Jasra Mohamed Yoosuf
 - Erind Shima
