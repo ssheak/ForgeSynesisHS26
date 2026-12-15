@@ -1,0 +1,20 @@
+.forge-preview .check-box > .box {
+    -fx-border-color: #808080;
+}
+
+.forge-synesis .button,
+.forge-synesis .toggle-button {
+    -fx-background-color: #6086c3;
+    -fx-text-fill: white;
+}
+
+.forge-synesis .button:hover,
+.forge-synesis .toggle-button:hover {
+    -fx-background-color: #505050;
+}
+
+.forge-synesis .button:pressed,
+.forge-synesis .toggle-button:pressed,
+.forge-synesis .toggle-button:selected {
+    -fx-background-color: #3e5780;
+}
