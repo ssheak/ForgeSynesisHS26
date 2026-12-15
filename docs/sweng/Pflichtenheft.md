@@ -147,7 +147,7 @@ sowie den Schnittstellen ab.
 * /F12/ Forge Synesis muss sich in einem eigenen Fenster in JabRef öffnen lassen.
 #### Einstellungen für die Generierung
 * /F20/ Der Benutzer muss die Anzahl, Sprache und Schwierigkeit der Lernkarten festlegen können.
-* /F21/ Der Benutzer muss Deutsch oder Englisch und eine der Schwierigkeitsstufen Leicht, Mittel oder Schwer auswählen können. Die Anzahl der Karten muss zwischen 5 und 20 liegen.
+* /F21/ Der Benutzer muss Deutsch oder Englisch und eine der Schwierigkeitsstufen Leicht oder Schwer auswählen können. Die Anzahl der Karten muss zwischen 5 und 20 liegen.
 * /F22/ Der Benutzer muss ein Thema eingeben können. Die Angabe eines Themas ist freiwillig.
 * /F23/ Das System muss die ausgewählten Lernmaterialien und Einstellungen vor dem Start der Generierung anzeigen.
   
